@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="image/icon.png">
+    <title>Memory Royal - English Edition</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="start-screen" class="screen">
+        <h1 class="luxury-text">Memory Royal</h1>
+        <div class="modes">
+            <button onclick="showRounds(1)">Player vs AI</button>
+            <button onclick="showRounds(2)">Player vs Player</button>
+        </div>
+    </div>
+
+    <div id="rounds-screen" class="screen" style="display:none">
+        <h2 class="luxury-text">Winning Points</h2>
+        <div class="modes">
+            <button onclick="setRounds(1)">1 Point (Quick)</button>
+            <button onclick="setRounds(3)">3 Points (Normal)</button>
+            <button onclick="setRounds(5)">5 Points (Pro)</button>
+        </div>
+    </div>
+
+    <div id="names-screen" class="screen" style="display:none">
+        <h2 class="luxury-text">Player Details</h2>
+        <input type="text" id="p1-name" placeholder="Enter Player 1 Name">
+        <input type="text" id="p2-name" placeholder="Enter Player 2 Name">
+        <button class="start-btn" onclick="startGame()">Start Battle</button>
+    </div>
+
+    <div id="game-screen" style="display:none">
+        <div class="header-bar">
+            <div class="player-box p1 active">
+                <span id="display-p1-name"></span>
+                <div class="score" id="score1">0</div>
+            </div>
+            <div class="info-center">
+                <div id="turn-text">Waiting...</div>
+                <button onclick="location.reload()" class="exit-btn">Quit</button>
+            </div>
+            <div class="player-box p2">
+                <span id="display-p2-name"></span>
+                <div class="score" id="score2">0</div>
+            </div>
+        </div>
+        <div class="game-container" id="card-grid"></div>
+    </div>
+
+    <div id="win-modal" class="modal" style="display:none">
+        <div class="modal-content">
+            <h2 id="winner-name" class="luxury-text"></h2>
+            <p>Congratulations! You are the Memory King.</p>
+            <button onclick="location.reload()">Play Again</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
